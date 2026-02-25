@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import eu.hansolo.medusa.Gauge?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.alexfrsm.controller.DashboardController"
+            stylesheets="@../styles/main.css">
+
+    <top>
+        <VBox alignment="CENTER" styleClass="header-box">
+            <Label text="Monitor de Sistema JavaFX" styleClass="header-title"/>
+            <Label fx:id="lblOsInfo" text="Carregando info do SO..." styleClass="header-subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <GridPane hgap="20" vgap="20" alignment="CENTER">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <VBox spacing="10" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="card">
+                <Label text="CPU (Instantâneo)" styleClass="card-title"/>
+                <Gauge fx:id="gaugeCpu"
+                       skinType="MODERN"
+                       unit="\%"
+                       maxValue="100"
+                       title="LOAD"
+                       animated="true"
+                       barColor="#00d2ff"
+                       valueColor="#ffffff"
+                       titleColor="#aaaaaa"
+                       unitColor="#aaaaaa"
+                       prefWidth="180" prefHeight="180"/>
+            </VBox>
+
+            <VBox spacing="15" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="card">
+                <Label text="Memória RAM" styleClass="card-title"/>
+
+                <Label fx:id="lblRamValue" text="0 / 0 GB" styleClass="big-value"/>
+
+                <VBox spacing="5" alignment="CENTER" maxWidth="300">
+                    <ProgressBar fx:id="barRam" progress="0.0" maxWidth="Infinity"/>
+                    <Label fx:id="lblRamPercent" text="0% Livre"/>
+                </VBox>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="2" styleClass="card">
+                <Label text="Histórico de Processamento" styleClass="card-title"/>
+                <AreaChart fx:id="chartCpu"
+                           createSymbols="false"
+                           legendVisible="false"
+                           verticalGridLinesVisible="false"
+                           prefHeight="200">
+                    <xAxis>
+                        <CategoryAxis label="Tempo (s)" tickLabelsVisible="false" opacity="0.7"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Carga" lowerBound="0" upperBound="100" autoRanging="false" tickUnit="20"/>
+                    </yAxis>
+                </AreaChart>
+            </VBox>
+
+            <VBox spacing="10" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2" styleClass="card">
+                <Label text="Detalhes do Sistema" styleClass="card-title"/>
+                <GridPane hgap="20" alignment="CENTER">
+                    <Label text="Processos SO:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label-bold"/>
+                    <Label fx:id="lblProcCount" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Threads JVM:" GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="label-bold"/>
+                    <Label fx:id="lblThreadCount" text="-" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <Label text="Maior Consumo:" GridPane.columnIndex="4" GridPane.rowIndex="0" styleClass="label-bold"/>
+                    <Label fx:id="lblHeaviest" text="-" textFill="#ff5555" GridPane.columnIndex="5" GridPane.rowIndex="0"/>
+                </GridPane>
+            </VBox>
+
+        </GridPane>
+    </center>
+</BorderPane>

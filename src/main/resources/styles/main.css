@@ -1,0 +1,136 @@
+/* --- FUNDO E FONTE GLOBAL --- */
+.root {
+    -fx-background-color: linear-gradient(to bottom right, #232526, #414345); /* Gradiente sutil */
+    -fx-font-family: 'Segoe UI', sans-serif;
+}
+
+/* --- CABEÇALHO --- */
+.header-box {
+    -fx-background-color: rgba(30, 30, 30, 0.8); /* Semi-transparente */
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 15, 0, 0, 5);
+    -fx-border-color: transparent transparent #555555 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.header-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 2, 0, 1, 1);
+}
+
+.header-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #00d2ff; /* Azul Neon */
+}
+
+/* --- CARTÕES (CARDS) --- */
+.card {
+    -fx-background-color: rgba(60, 63, 65, 0.6); /* Efeito Vidro Escuro */
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 10, 0, 5, 5);
+}
+
+.card-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e0e0e0;
+    -fx-padding: 0 0 10 0;
+}
+
+/* --- VALORES GIGANTES --- */
+.big-value {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: linear-gradient(to right, #00d2ff, #3a7bd5); /* Gradiente no texto! */
+    -fx-effect: dropshadow(gaussian, rgba(0, 210, 255, 0.4), 10, 0.5, 0, 0); /* Brilho Neon */
+}
+
+/* --- GRÁFICO (CHART) --- */
+.chart {
+    -fx-padding: 10px;
+    -fx-background-color: transparent;
+}
+
+.chart-content {
+    -fx-padding: 10px;
+}
+
+/* Fundo da área de plotagem (onde o gráfico desenha) */
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+/* LINHAS DE GRADE (Grid Lines) - Para facilitar a leitura */
+.chart-vertical-grid-lines, .chart-horizontal-grid-lines {
+    -fx-stroke: rgba(255, 255, 255, 0.1); /* Branco bem fraquinho */
+    -fx-stroke-dash-array: 5 5; /* Linha pontilhada */
+}
+
+/* --- ESTILO DA SÉRIE DE DADOS (A Mágica acontece aqui) --- */
+
+/* A Linha Principal (O traço) */
+.default-color0.chart-series-line {
+    -fx-stroke: #00ffaa; /* Verde Neon (Spring Green) - Muito alto contraste */
+    -fx-stroke-width: 2px;
+    /* Efeito de brilho (Glow) ao redor da linha */
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 170, 0.6), 10, 0.5, 0, 0);
+}
+
+/* O Preenchimento (Area Chart) - Degradê */
+.default-color0.chart-series-area-fill {
+    /* Começa Verde semi-transparente e termina totalmente transparente */
+    -fx-fill: linear-gradient(to bottom, rgba(0, 255, 170, 0.2), rgba(0, 255, 170, 0.0));
+}
+
+/* Bolinhas dos pontos (Opcional - caso createSymbols="true") */
+.default-color0.chart-line-symbol {
+    -fx-background-color: #00ffaa, white;
+    -fx-background-insets: 0, 2;
+    -fx-radius: 3px;
+}
+
+/* Eixos (X e Y) */
+.axis {
+    -fx-tick-label-fill: #cccccc; /* Texto cinza claro */
+    -fx-tick-label-font-size: 10px;
+    -fx-tick-label-font-family: 'Segoe UI', sans-serif;
+}
+
+/* Esconder a linha do eixo, mantendo só os números */
+.axis:top, .axis:right {
+    -fx-visible: false;
+}
+.axis-label {
+    -fx-text-fill: #aaaaaa;
+}
+
+/* --- BARRA DE PROGRESSO (RAM) --- */
+.progress-bar {
+    -fx-pref-height: 20;
+    -fx-background-color: #2b2b2b;
+    -fx-background-radius: 10;
+}
+.progress-bar .track {
+    -fx-background-color: #2b2b2b;
+    -fx-background-radius: 10;
+}
+.progress-bar .bar {
+    -fx-background-color: linear-gradient(to right, #11998e, #38ef7d); /* Verde Gradiente */
+    -fx-background-radius: 10;
+    -fx-background-insets: 0;
+    -fx-effect: dropshadow(gaussian, rgba(56, 239, 125, 0.4), 10, 0, 0, 0);
+}
+
+/* --- LABELS GERAIS --- */
+.label {
+    -fx-text-fill: #cccccc;
+}
+.label-bold {
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
